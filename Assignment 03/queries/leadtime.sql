@@ -26,8 +26,12 @@
 --              julianday(production_completion) - julianday(production_initiation) AS leadtime
 --       FROM leadtime_table)
 -- WHERE leadtime <= 0;
-
-SELECT COUNT(*) 
-FROM leadtime_table;
+-- julianday function was not covered in lecutre; but we couldn't figure out another way to take the date as formated into the way we needed it. We used SQLite documentation (see References).
+-- SELECT COUNT(*) 
+-- FROM leadtime_table;
 
 -- Checks there are 100,118 rows and 0 NA dates. 6 rows have a lead time of 0 (start and finish on the same day) and 0 rows have a negative lead time (finish before start).  The lead time is calculated as the difference between the production completion date and the production initiation date, measured in days.  The query uses the julianday function to convert the date strings into Julian day numbers, which allows for accurate date arithmetic.  The results are limited to 10 records for review, providing a snapshot of the lead time calculations for different SKUs.
+
+SELECT sku_number,
+       julianday(production_completion) - julianday(production_initiation) AS leadtime
+FROM leadtime_table;
